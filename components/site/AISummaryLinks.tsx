@@ -1,17 +1,24 @@
-import { Gemini, Grok, OpenAI, Perplexity, type IconType } from "@lobehub/icons"
+import type { ComponentType } from "react"
 import { getTranslations } from "next-intl/server"
 import {
   aiSummaryProviders,
   buildAISummaryUrl,
   type AISummaryProviderId,
 } from "@/lib/ai-summary-links"
+import {
+  GeminiIcon,
+  GrokIcon,
+  OpenAIIcon,
+  PerplexityIcon,
+  type IconProps,
+} from "./AISummaryIcons"
 
 const providerIcons = {
-  chatgpt: OpenAI,
-  "google-ai-mode": Gemini,
-  perplexity: Perplexity,
-  grok: Grok,
-} satisfies Record<AISummaryProviderId, IconType>
+  chatgpt: OpenAIIcon,
+  "google-ai-mode": GeminiIcon,
+  perplexity: PerplexityIcon,
+  grok: GrokIcon,
+} satisfies Record<AISummaryProviderId, ComponentType<IconProps>>
 
 export async function AISummaryLinks() {
   const t = await getTranslations("footer.aiSummary")

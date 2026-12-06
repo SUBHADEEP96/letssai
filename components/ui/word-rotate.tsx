@@ -24,9 +24,11 @@ export function WordRotate({
   className,
 }: WordRotateProps) {
   const [index, setIndex] = useState(0)
+  const [hasRotated, setHasRotated] = useState(false)
 
   useEffect(() => {
     const interval = setInterval(() => {
+      setHasRotated(true)
       setIndex((prevIndex) => (prevIndex + 1) % words.length)
     }, duration)
 
@@ -36,11 +38,12 @@ export function WordRotate({
 
   return (
     <div className="overflow-hidden py-2">
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.h1
           key={words[index]}
           className={cn(className)}
           {...motionProps}
+          initial={hasRotated ? motionProps.initial : false}
         >
           {words[index]}
         </motion.h1>

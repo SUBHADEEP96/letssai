@@ -47,7 +47,7 @@ export function ComicText({
         WebkitTextFillColor: "transparent",
         ...style,
       }}
-      initial={{ opacity: 0, scale: 0.8, rotate: -2 }}
+      initial={false}
       animate={{ opacity: 1, scale: 1, rotate: 0 }}
       transition={{
         duration: 0.6,
