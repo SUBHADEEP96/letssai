@@ -19,7 +19,23 @@ export function HeroVideoPlayer({
 }: HeroVideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const [isVideoLoaded, setIsVideoLoaded] = useState(false)
+  const [videoSrc, setVideoSrc] = useState<string | null>(null)
   const prefersReducedMotion = useReducedMotion()
+
+  // Defer attaching video source until after hydration and idle
+  useEffect(() => {
+    const attachVideo = () => {
+      setVideoSrc(HERO_VIDEO_SRC)
+    }
+
+    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+      const handle = (window as Window & { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback(attachVideo, { timeout: 2000 })
+      return () => (window as Window & { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(handle)
+    } else {
+      const timer = setTimeout(attachVideo, 1000)
+      return () => clearTimeout(timer)
+    }
+  }, [])
 
   // Mark video as loaded to trigger fast CTA appearance
   const markLoaded = useCallback(() => {
@@ -155,7 +171,8 @@ export function HeroVideoPlayer({
         webkit-playsinline="true"
         x5-playsinline="true"
         loop
-        preload="auto"
+        preload="none"
+        poster="/media/home-hero.jpg"
         controls={false}
         disablePictureInPicture
         disableRemotePlayback
@@ -165,7 +182,14 @@ export function HeroVideoPlayer({
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
         aria-label="LetssAI hero video showcase"
       >
-        <source src={HERO_VIDEO_SRC} type="video/mp4" />
+        {videoSrc && <source src={videoSrc} type="video/mp4" />}
+        <track
+          kind="captions"
+          src="/media/captions.vtt"
+          srcLang="en"
+          label="English"
+          default
+        />
       </video>
 
       {/* Main content grid: Left Typography & CTA + Right Floating Dialogue Card */}
@@ -181,29 +205,7 @@ export function HeroVideoPlayer({
 
             {ctaButton && (
               <div className="w-full sm:w-auto">
-                {isVideoLoaded ? (
-                  <motion.div
-                    initial={
-                      prefersReducedMotion
-                        ? { opacity: 0 }
-                        : { opacity: 0, y: 12, scale: 0.95 }
-                    }
-                    animate={
-                      prefersReducedMotion
-                        ? { opacity: 1 }
-                        : { opacity: 1, y: 0, scale: 1 }
-                    }
-                    transition={{
-                      duration: 0.35,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                    className="w-full sm:w-auto"
-                  >
-                    {ctaButton}
-                  </motion.div>
-                ) : (
-                  <div className="h-12 w-48 opacity-0 pointer-events-none" />
-                )}
+                {ctaButton}
               </div>
             )}
           </div>
