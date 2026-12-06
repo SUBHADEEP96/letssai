@@ -178,8 +178,8 @@ function UnifiedInboxCardContent() {
             <div className="size-2 rounded-full bg-[#27c93f]" />
           </div>
           <div className="flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[10px] text-slate-600 shadow-2xs sm:text-[11px]">
-            <span className="truncate text-slate-400">app.letssai.com</span>
-            <span className="text-slate-300">/</span>
+            <span className="truncate text-slate-600">app.letssai.com</span>
+            <span className="text-slate-500">/</span>
             <span className="font-medium text-slate-800">inbox</span>
           </div>
           <div className="flex items-center gap-1.5 text-[10px] text-slate-500 sm:text-[11px]">
@@ -195,11 +195,13 @@ function UnifiedInboxCardContent() {
             <div className="relative mb-2.5">
               <MagnifyingGlass
                 size={14}
-                className="absolute top-2.5 left-2.5 text-slate-400"
+                aria-hidden="true"
+                className="absolute top-2.5 left-2.5 text-slate-500"
               />
               <input
                 type="text"
                 readOnly
+                aria-label="Search messages, contacts, and orders"
                 value="Search messages, contacts, orders..."
                 className="w-full rounded-lg border border-slate-200 bg-slate-50/70 py-1.5 pr-2.5 pl-8 text-xs text-slate-600 focus:outline-none"
               />
@@ -231,7 +233,7 @@ function UnifiedInboxCardContent() {
                       <p className="text-[10px] text-slate-500">WhatsApp</p>
                     </div>
                   </div>
-                  <span className="text-[10px] text-slate-400">10:15 AM</span>
+                  <span className="text-[10px] text-slate-600">10:15 AM</span>
                 </div>
                 <p className="mt-1.5 line-clamp-1 text-xs font-medium text-slate-800">
                   Hey, need 3 sets of these? What&apos;s the discount...
@@ -257,7 +259,7 @@ function UnifiedInboxCardContent() {
                       <p className="text-[10px] text-slate-500">Instagram</p>
                     </div>
                   </div>
-                  <span className="text-[10px] text-slate-400">10:11 AM</span>
+                  <span className="text-[10px] text-slate-600">10:11 AM</span>
                 </div>
                 <p className="mt-1.5 line-clamp-1 text-xs text-slate-600">
                   Could you please provide detailed serum ingredients?
@@ -283,7 +285,7 @@ function UnifiedInboxCardContent() {
                       <p className="text-[10px] text-slate-500">Email</p>
                     </div>
                   </div>
-                  <span className="text-[10px] text-slate-400">09:42 AM</span>
+                  <span className="text-[10px] text-slate-600">09:42 AM</span>
                 </div>
                 <p className="mt-1.5 line-clamp-1 text-xs text-slate-600">
                   Inquiry regarding wholesale enterprise pricing...
@@ -320,7 +322,7 @@ function UnifiedInboxCardContent() {
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-2 text-slate-400">
+                <div className="flex items-center gap-2 text-slate-600">
                   <PhoneCall
                     size={15}
                     className="cursor-pointer hover:text-slate-700"
@@ -341,7 +343,7 @@ function UnifiedInboxCardContent() {
                     <p>
                       Hi Sam, how can I help you with the product you shared?
                     </p>
-                    <span className="mt-1 block text-right text-[9px] text-slate-400">
+                    <span className="mt-1 block text-right text-[9px] text-slate-600">
                       10:14 AM
                     </span>
                   </div>
@@ -354,13 +356,13 @@ function UnifiedInboxCardContent() {
                       <p className="font-semibold text-slate-200">
                         Ceramic Stoneware Mug Set
                       </p>
-                      <p className="text-slate-400">$75.00 · In Stock</p>
+                      <p className="text-slate-300">$75.00 · In Stock</p>
                     </div>
                     <p>
                       Hey, need 3 sets of these for our team? What&apos;s the
                       discount offer and total amount?
                     </p>
-                    <span className="mt-1 block text-right text-[9px] text-slate-400">
+                    <span className="mt-1 block text-right text-[9px] text-slate-300">
                       10:15 AM
                     </span>
                   </div>
@@ -410,6 +412,7 @@ function UnifiedInboxCardContent() {
                 <input
                   type="text"
                   readOnly
+                  aria-label="Message reply preview"
                   value="Type a reply or press '/' for shortcuts..."
                   className="w-full min-w-0 bg-transparent text-slate-700 focus:outline-none"
                 />
@@ -518,7 +521,7 @@ function LiveAgentAnalyticsCardContent() {
                       <span className="block truncate font-bold text-emerald-950">
                         LetssAI Bot
                       </span>
-                      <span className="block text-[10px] text-slate-400">
+                      <span className="block text-[10px] text-slate-600">
                         Autonomous AI
                       </span>
                     </div>
@@ -687,7 +690,7 @@ function WorkflowAutomationsCardContent() {
                     <WhatsAppLogo className="size-3.5" />
                     Victoria Hanson
                   </span>
-                  <span className="text-[10px] text-slate-400">Now</span>
+                  <span className="text-[10px] text-slate-600">Now</span>
                 </div>
                 <p className="mt-1 text-xs font-bold text-slate-950">
                   Could you please provide a detailed breakdown?
@@ -705,7 +708,7 @@ function WorkflowAutomationsCardContent() {
                     <GmailLogo className="size-3.5" />
                     Janice Nelson
                   </span>
-                  <span className="text-[10px] text-slate-400">Now</span>
+                  <span className="text-[10px] text-slate-600">Now</span>
                 </div>
                 <p className="mt-1 text-xs font-bold text-slate-950">
                   Re: Query for product availability
@@ -723,7 +726,7 @@ function WorkflowAutomationsCardContent() {
                     <InstagramLogo className="size-3.5" />
                     Victoria Hanson
                   </span>
-                  <span className="text-[10px] text-slate-400">Now</span>
+                  <span className="text-[10px] text-slate-600">Now</span>
                 </div>
                 <p className="mt-1 text-xs font-bold text-slate-950">
                   Hey, can you share some tips

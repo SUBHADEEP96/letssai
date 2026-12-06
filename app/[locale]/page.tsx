@@ -1,3 +1,4 @@
+import dynamic from "next/dynamic"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import type { Locale } from "@/i18n/routing"
 import { HomeHero } from "@/components/sections/HomeHero"
@@ -6,12 +7,27 @@ import { CTASection } from "@/components/site/CTASection"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { faqSchema } from "@/lib/seo"
 import { homeFaqs } from "@/lib/site"
-import { GlobalDeliveryMap } from "@/components/site/GlobalDeliveryMap"
-import { VoiceConversationShowcase } from "@/components/sections/VoiceConversationShowcase"
-import { AgenticSupportSuite } from "@/components/sections/AgenticSupportSuite"
 import { ToolsSection } from "@/components/sections/ToolsSection"
 import { localizedMetadata } from "@/lib/i18n-seo"
 import { getPageSeo } from "@/lib/page-seo"
+
+const VoiceConversationShowcase = dynamic(() =>
+  import("@/components/sections/VoiceConversationShowcase").then(
+    (mod) => mod.VoiceConversationShowcase
+  )
+)
+
+const AgenticSupportSuite = dynamic(() =>
+  import("@/components/sections/AgenticSupportSuite").then(
+    (mod) => mod.AgenticSupportSuite
+  )
+)
+
+const GlobalDeliveryMap = dynamic(() =>
+  import("@/components/site/GlobalDeliveryMap").then(
+    (mod) => mod.GlobalDeliveryMap
+  )
+)
 export async function generateMetadata({
   params,
 }: {

@@ -8,6 +8,7 @@ import { Header } from "@/components/site/Header"
 import { Footer } from "@/components/site/Footer"
 import { FooterWrapper } from "@/components/site/FooterWrapper"
 import { ChatbotWidget } from "@/components/site/ChatbotWidget"
+import { WebMCPProvider } from "@/components/site/WebMCPProvider"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { organizationSchema, websiteSchema } from "@/lib/seo"
 import { siteConfig } from "@/lib/site"
@@ -61,6 +62,16 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
+        <link
+          rel="ai-catalog"
+          href="/.well-known/ai-catalog.json"
+          type="application/json"
+        />
+        <link
+          rel="ard"
+          href="/.well-known/ard.json"
+          type="application/json"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html:
@@ -70,6 +81,7 @@ export default async function LocaleLayout({
       </head>
       <body className={`${plusJakartaSans.variable} font-sans antialiased`} suppressHydrationWarning>
         <NextIntlClientProvider key={locale} locale={locale}>
+          <WebMCPProvider />
           <Header />
           <main>{children}</main>
           <FooterWrapper><Footer /></FooterWrapper>
