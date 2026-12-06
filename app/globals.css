@@ -103,18 +103,18 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --animate-rainbow: rainbow var(--speed, 2s) infinite linear;
+  --animate-rainbow: rainbow var(--speed, 3s) infinite ease-in-out;
   --color-color-5: var(--color-5);
   --color-color-4: var(--color-4);
   --color-color-3: var(--color-3);
   --color-color-2: var(--color-2);
   --color-color-1: var(--color-1);
   @keyframes rainbow {
-  0% {
-    background-position: 0%;
+  0%, 100% {
+    transform: translateX(-58%);
     }
-  100% {
-    background-position: 200%;
+  50% {
+    transform: translateX(-42%);
     }
   }
   --animate-aurora: aurora 8s ease-in-out infinite alternate

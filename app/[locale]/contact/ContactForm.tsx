@@ -64,6 +64,8 @@ export function ContactForm() {
       onFocusCapture={() => {
         if (!startedAt.current) startedAt.current = Date.now()
       }}
+      toolname="submit_letssai_contact_inquiry"
+      tooldescription="Submit a business inquiry to LetssAI to discuss custom AI agents, voice AI, AI CRM development, or workflow automation."
       className="grid min-w-0 gap-5 rounded-[1.75rem] border border-emerald-950/10 bg-[#f7f8f4] p-5 shadow-[0_24px_70px_-32px_rgba(1,102,48,0.35)] sm:p-8 lg:p-10"
       aria-labelledby="contact-form-title"
     >
@@ -83,6 +85,7 @@ export function ContactForm() {
             required
             autoComplete="name"
             disabled={sending}
+            toolparamdescription="Full name of the person submitting the inquiry."
             className={fieldClass}
           />
         </Field>
@@ -93,6 +96,7 @@ export function ContactForm() {
             type="email"
             autoComplete="email"
             disabled={sending}
+            toolparamdescription="Work or business email address for follow-up."
             className={fieldClass}
           />
         </Field>
@@ -102,6 +106,7 @@ export function ContactForm() {
             required
             autoComplete="organization"
             disabled={sending}
+            toolparamdescription="Name of the company or organization."
             className={fieldClass}
           />
         </Field>
@@ -111,6 +116,7 @@ export function ContactForm() {
             required
             defaultValue=""
             disabled={sending}
+            toolparamdescription="Primary industry of the business."
             className={fieldClass}
           >
             <option value="" disabled>
@@ -138,6 +144,7 @@ export function ContactForm() {
             onChange={(event) => setPhoneCountry(event.target.value)}
             disabled={sending}
             aria-label={t("countryLabel")}
+            toolparamdescription="ISO country code for the phone dial code."
             className="max-w-[9.5rem] shrink-0 rounded-l-xl border-0 border-r border-slate-200 bg-transparent px-2 py-3 text-sm outline-none sm:max-w-none sm:px-3"
           >
             {PHONE_COUNTRIES.map((country) => (
@@ -158,6 +165,7 @@ export function ContactForm() {
             autoComplete="tel-national"
             disabled={sending}
             placeholder={t("phonePlaceholder")}
+            toolparamdescription="National phone number without country dial prefix."
             className="min-w-0 flex-1 rounded-r-xl border-0 bg-transparent px-3 py-3 text-base outline-none placeholder:text-slate-400"
           />
         </div>
@@ -168,6 +176,7 @@ export function ContactForm() {
           name="automationNeed"
           maxLength={3000}
           disabled={sending}
+          toolparamdescription="Optional description of the AI workflow or automation need (up to 3000 characters)."
           className={`${fieldClass} min-h-28 resize-y`}
         />
       </Field>
@@ -177,6 +186,7 @@ export function ContactForm() {
           required
           defaultValue="email"
           disabled={sending}
+          toolparamdescription="Preferred contact channel: email, phone, or whatsapp."
           className={fieldClass}
         >
           <option value="email">Email</option>
@@ -223,6 +233,7 @@ export function ContactForm() {
             onChange={(event) => setAgreed(event.target.checked)}
             disabled={sending}
             required
+            toolparamdescription="Explicit user consent agreeing to LetssAI Terms and Conditions before submission."
             className="mt-0.5 size-4.5 shrink-0 rounded border-slate-300 text-[#016630] accent-[#016630] focus:ring-[#016630]"
           />
           <span className="text-xs text-slate-800 sm:text-sm">
