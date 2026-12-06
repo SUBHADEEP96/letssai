@@ -160,6 +160,11 @@ export function HeroVideoPlayer({
           width: 0 !important;
           height: 0 !important;
         }
+        video::cue {
+          display: none !important;
+          opacity: 0 !important;
+          visibility: hidden !important;
+        }
       `}</style>
 
       {/* Hero background video */}
@@ -188,7 +193,6 @@ export function HeroVideoPlayer({
           src="/media/captions.vtt"
           srcLang="en"
           label="English"
-          default
         />
       </video>
 

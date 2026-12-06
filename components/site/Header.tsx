@@ -150,14 +150,6 @@ export function Header() {
                           ? t("services")
                           : t("industries")}
                       </Link>
-                      {item.href === "/services" && (
-                        <Link
-                          href="/services/ai-system-integration"
-                          className="text-xs font-semibold text-emerald-800 transition hover:text-emerald-950 hover:underline"
-                        >
-                          Looking for AI Workflow Automation? Discover System Integration →
-                        </Link>
-                      )}
                     </div>
                   </div>
                 </div>
@@ -254,16 +246,6 @@ export function Header() {
                           </Link>
                         )
                       })}
-                      {item.href === "/services" && (
-                        <Link
-                          onClick={closeMobile}
-                          className="flex items-center justify-between rounded-2xl border border-dashed border-emerald-950/20 bg-emerald-100/60 p-4 text-xs font-semibold text-emerald-900"
-                          href="/services/ai-system-integration"
-                        >
-                          <span>Need Custom AI Workflow Automation?</span>
-                          <span>Explore Integration →</span>
-                        </Link>
-                      )}
                     </div>
                   )}
                 </div>
