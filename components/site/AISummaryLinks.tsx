@@ -20,12 +20,18 @@ const providerIcons = {
   grok: GrokIcon,
 } satisfies Record<AISummaryProviderId, ComponentType<IconProps>>
 
-export async function AISummaryLinks() {
+export async function AISummaryLinks({
+  className = "mt-6",
+  listClassName = "flex gap-3",
+}: {
+  className?: string
+  listClassName?: string
+} = {}) {
   const t = await getTranslations("footer.aiSummary")
 
   return (
-    <div className="mt-6" role="group" aria-label={t("title")}>
-      <ul className="flex gap-3">
+    <div className={className} role="group" aria-label={t("title")}>
+      <ul className={listClassName}>
         {aiSummaryProviders.map((provider) => {
           const Icon = providerIcons[provider.id]
           const label = `${t("askProvider", { provider: provider.label })} — ${t("opensNewTab")}`
