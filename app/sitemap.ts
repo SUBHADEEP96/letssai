@@ -9,7 +9,7 @@ const ROUTE_LAST_MODIFIED: Record<string, string> = {
   '/terms-and-conditions': '2026-10-09T00:00:00.000Z',
 }
 
-const DEFAULT_LAST_MODIFIED = '2026-11-22T00:00:00.000Z'
+const DEFAULT_LAST_MODIFIED = '2026-12-08T00:00:00.000Z'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
@@ -19,6 +19,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/why-letssai',
     '/contact',
     '/ai-discovery',
+    '/ai-automation-company-kolkata',
+    '/ai-automation-company-india',
+    '/ai-transformation-eastern-india',
+    '/ai-readiness-guide-2027',
+    '/reduce-business-operating-costs-ai-2027',
+    '/tools/ai-readiness-assessment',
+    '/tools/ai-cost-savings-calculator',
     ...services.map((s) => s.href),
     ...industries.map((i) => i.href),
   ]

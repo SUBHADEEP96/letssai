@@ -322,3 +322,57 @@ body:has(.ai-discovery-page) header.sticky,
 body:has(.ai-discovery-page) footer {
   display: none !important;
 }
+
+/* Editorial Landing Pages Design System */
+.font-editorial {
+  font-family: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.editorial-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid #0f5132;
+  box-shadow: 0 1px 4px rgba(20, 20, 19, 0.18);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.editorial-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  box-shadow: 0 2px 8px rgba(15, 81, 50, 0.25);
+}
+
+.editorial-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(15, 81, 50, 0.2);
+}
+
+.editorial-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2.5px solid #0f5132;
+  box-shadow: 0 1px 4px rgba(20, 20, 19, 0.18);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.editorial-slider:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px rgba(15, 81, 50, 0.2);
+}

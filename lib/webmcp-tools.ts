@@ -9,6 +9,13 @@ export const WEBMCP_NAVIGABLE_PATHS = [
   "/why-letssai",
   "/contact",
   "/ai-discovery",
+  "/ai-automation-company-kolkata",
+  "/ai-automation-company-india",
+  "/ai-transformation-eastern-india",
+  "/ai-readiness-guide-2027",
+  "/reduce-business-operating-costs-ai-2027",
+  "/tools/ai-readiness-assessment",
+  "/tools/ai-cost-savings-calculator",
 ] as const
 
 export type WebMCPNavigablePath = (typeof WEBMCP_NAVIGABLE_PATHS)[number]
