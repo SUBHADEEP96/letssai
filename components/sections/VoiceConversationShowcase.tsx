@@ -45,6 +45,7 @@ export function VoiceConversationShowcase() {
     <ConversationSection
       heading="Real conversations. Real outcomes"
       copy="Choose a business scenario and listen to an example AI-assisted phone conversation designed to turn everyday follow-up into a clear next step."
+      curvedTop
     >
       <div
         className="mt-8 min-w-0"
@@ -151,16 +152,22 @@ function renderHeadingWithIcon(heading: string) {
 function ConversationSection({
   heading,
   copy,
+  curvedTop = false,
   children,
 }: {
   heading: string
   copy: string
+  curvedTop?: boolean
   children: React.ReactNode
 }) {
-  return (
+  const section = (
     <section
       aria-labelledby={`conversation-heading-${heading.replaceAll(" ", "-").toLowerCase()}`}
-      className="overflow-hidden bg-[#f7f8f4] px-4 py-16 sm:px-6 md:py-24 lg:px-8"
+      className={`overflow-hidden bg-[#f7f8f4] px-4 py-16 sm:px-6 md:py-24 lg:px-8 ${
+        curvedTop
+          ? "rounded-t-[2.25rem] sm:rounded-t-[3.25rem] lg:rounded-t-[4.25rem]"
+          : ""
+      }`}
     >
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
@@ -179,6 +186,12 @@ function ConversationSection({
       </div>
     </section>
   )
+
+  if (curvedTop) {
+    return <div className="bg-white">{section}</div>
+  }
+
+  return section
 }
 
 function ConversationPlayer({

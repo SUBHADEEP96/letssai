@@ -17,7 +17,7 @@ const flows: Record<
     description:
       "A support journey that answers from approved content and keeps people in control.",
     steps: [
-      ["Customer inbox", "Website chat, WhatsApp or email", "input"],
+      ["Customer & employee inbox", "Web app/website AI, WhatsApp or email", "input"],
       ["Intent check", "FAQ, order, booking, complaint or person", "decision"],
       ["Approved answers", "Search current support content", "knowledge"],
       ["Clear reply", "Answer common questions plainly", "assistant"],

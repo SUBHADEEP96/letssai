@@ -317,6 +317,26 @@ html.is-embedded article {
   --color-5: oklch(90.7% 0.231 133);
 }
 
+@keyframes trusted-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-trusted-marquee {
+  animation: trusted-marquee 22s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-trusted-marquee {
+    animation: none;
+  }
+}
+
 /* Standalone AI Discovery booking page overrides */
 body:has(.ai-discovery-page) header.sticky,
 body:has(.ai-discovery-page) footer {

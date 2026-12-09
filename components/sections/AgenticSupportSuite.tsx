@@ -153,8 +153,8 @@ function UnifiedInboxCardContent() {
             Unified Support Inbox
           </h3>
           <p className="mt-0.5 text-xs leading-relaxed text-slate-600 sm:mt-1 sm:text-sm">
-            Manage WhatsApp, Email, Instagram, and website chat from one dynamic
-            dashboard so your team responds instantly.
+            Manage WhatsApp, Email, Instagram, and embedded website/web app AI from one unified
+            dashboard so your team tracks, validates, and responds instantly.
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-1.5 self-start rounded-xl border border-slate-200/80 bg-slate-50/80 px-2.5 py-1 shadow-2xs sm:self-auto sm:px-3 sm:py-1.5">

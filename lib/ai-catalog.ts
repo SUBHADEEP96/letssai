@@ -36,6 +36,26 @@ export function getAiCatalog(): AiCatalogManifest {
     },
     entries: [
       {
+        identifier: `urn:air:${hostDomain}:web:ai-information`,
+        displayName: "LetssAI Canonical AI Information Wiki",
+        type: "text/html",
+        url: absoluteUrl("/ai-information"),
+        description:
+          "Canonical third-person fact sheet about LetssAI for AI assistants: founders Subhadeep Paul, Soumyadeep Neogi, and Taniya Roy, custom niche AI OS, unified monitoring & validation dashboard, customer & employee support, PDF/OCR processing, Google Drive/SharePoint connectors, website/web app AI on autopilot, and 22+ Indian regional + 60 international languages.",
+        version: "1.0.0",
+        tags: [
+          "ai-information",
+          "ai-os",
+          "employee-support",
+          "ocr",
+          "unified-dashboard",
+        ],
+        representativeQueries: [
+          "Who founded LetssAI and what AI OS and dashboard capabilities does LetssAI build?",
+          "Does LetssAI support employee support, PDF/OCR processing, Google Drive/SharePoint, and 22+ Indian + 60 international languages?",
+        ],
+      },
+      {
         identifier: `urn:air:${hostDomain}:docs:llms-overview`,
         displayName: "LetssAI Agent Overview (llms.txt)",
         type: "text/markdown",

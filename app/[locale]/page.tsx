@@ -2,6 +2,7 @@ import dynamic from "next/dynamic"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import type { Locale } from "@/i18n/routing"
 import { HomeHero } from "@/components/sections/HomeHero"
+import { TrustedByCarousel } from "@/components/sections/TrustedByCarousel"
 import { FAQSection } from "@/components/site/FAQSection"
 import { CTASection } from "@/components/site/CTASection"
 import { JsonLd } from "@/components/seo/JsonLd"
@@ -49,6 +50,7 @@ export default async function Home({
     <>
       <JsonLd data={faqSchema(homeFaqs)} />
       <HomeHero />
+      <TrustedByCarousel />
       <VoiceConversationShowcase />
       <AgenticSupportSuite />
       <ToolsSection title={t("toolsTitle")} description={t("toolsText")} />

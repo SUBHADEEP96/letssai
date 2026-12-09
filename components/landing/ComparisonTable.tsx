@@ -9,7 +9,8 @@ export const DEFAULT_COMPARISON_ROWS: ComparisonRow[] = [
   {
     dimension: "Customer & Lead Response Time",
     legacy: "15 minutes to 6+ hours during peak shifts; missed leads after 7 PM",
-    agentic: "Under 3 seconds across WhatsApp, voice calls, web chat, and email",
+    agentic:
+      "Under 3 seconds across WhatsApp, voice calls, embedded website/web app AI, and email",
     delta: "98% faster SLA",
   },
   {

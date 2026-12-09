@@ -22,7 +22,7 @@ export function HomeHero() {
   const t = useTranslations("home.hero")
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#f7f8f4]">
+    <section className="relative w-full overflow-hidden bg-white">
       <div className="relative w-full overflow-hidden rounded-b-[2.25rem] bg-slate-950 shadow-sm sm:rounded-b-[3.25rem] lg:rounded-b-[4.25rem]">
         <HeroVideoPlayer
           headerContent={
