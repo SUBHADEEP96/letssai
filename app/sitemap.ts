@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/why-letssai',
     '/contact',
     '/ai-discovery',
+    '/ai-information',
     '/ai-automation-company-kolkata',
     '/ai-automation-company-india',
     '/ai-transformation-eastern-india',

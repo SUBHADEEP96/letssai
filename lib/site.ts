@@ -74,11 +74,11 @@ export const services: Service[] = [
       "AI customer support that answers repeat questions on website chat, WhatsApp and email, and call then hands sensitive cases to your team with full context.",
     icon: "ChatCircleText",
     tools: [
-      "Website Chatbot Widget",
+      "Embedded Website & Web App AI Autopilot",
       "WhatsApp Business API",
       "Inbound Email Routing",
-      "Zendesk & Freshdesk",
-      "Verified Knowledge Base (RAG)",
+      "Google Drive, SharePoint & PDF/OCR Pipelines",
+      "Unified Tracking & Validation Dashboard",
       "Human Hand-off Console",
     ],
     problems: [
@@ -94,10 +94,10 @@ export const services: Service[] = [
       "Initiates immediate human escalation whenever complex or sensitive issues arise",
     ],
     workflow: [
-      "Customer initiates an inquiry via website chat, WhatsApp Business, or support email.",
-      "Retrieval engine matches approved documentation to generate a grounded, accurate response.",
-      "If the issue requires manual intervention, full context is routed to an on-duty team member.",
-      "Resolution logs and categorized conversation metadata sync to your ticketing platform.",
+      "Customer or employee initiates a request inside your website/web app AI on autopilot, WhatsApp Business, or support email.",
+      "Retrieval engine grounds responses in verified SOPs, PDFs/OCR documents, Google Drive, or SharePoint and executes approved actions automatically.",
+      "If the issue requires manual judgment, full context routes to the unified dashboard and on-duty team member.",
+      "Resolution logs, validation status, and categorized metadata sync to your CRM/ERP and monitoring dashboard.",
     ],
     benefits: [
       "Rapid first-response time across digital communication touchpoints",
@@ -325,7 +325,7 @@ export const services: Service[] = [
       {
         question: "Which channels can AI use to follow up with leads?",
         answer:
-          "Web forms, website chat, WhatsApp through the WhatsApp Business API, and email sequences, plus phone calls through LetssAI's AI calling service. Channels are chosen around where your leads actually engage.",
+          "Web forms, embedded website and web app AI running on autopilot, WhatsApp through the WhatsApp Business API, and email sequences, plus phone calls through LetssAI's AI calling service. Channels are chosen around where your leads actually engage.",
       },
       {
         question:
@@ -1066,7 +1066,7 @@ export const homeFaqs: FAQ[] = [
     question:
       "How do I automate customer support workflows without losing the human touch?",
     answer:
-      "Let AI resolve routine questions instantly and route everything sensitive or complex to your team. LetssAI’s support automation covers WhatsApp, email, Instagram and website chat in one inbox. It can handle order updates, refunds and delivery questions, send technical issues to the right specialist, flag frustrated customers for priority attention, and balance workload across agents.",
+      "Let AI resolve routine questions and execute actions on autopilot while routing sensitive cases to your team. LetssAI’s support automation covers embedded website and web app AI, WhatsApp, email, and Instagram for both customer and employee support in one unified dashboard—handling order updates, refunds, SOP/document lookups, and live tracking.",
   },
   {
     question:

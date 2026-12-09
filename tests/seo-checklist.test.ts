@@ -159,11 +159,11 @@ test("robots.txt explicitly allows /_next/static/ for crawling fonts and assets"
   assert.ok(allowList.includes("/"))
 })
 
-test("sitemap outputs 120 canonical URLs excluding non-indexable legal pages", () => {
+test("sitemap outputs 125 canonical URLs excluding non-indexable legal pages", () => {
   const sm1 = sitemap()
   const sm2 = sitemap()
 
-  assert.equal(sm1.length, 120, "Sitemap must have 120 indexable URLs (24 pages * 5 locales)")
+  assert.equal(sm1.length, 125, "Sitemap must have 125 indexable URLs (25 pages * 5 locales)")
 
   for (let i = 0; i < sm1.length; i++) {
     assert.equal(

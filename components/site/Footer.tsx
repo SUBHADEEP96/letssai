@@ -5,12 +5,16 @@ import footerLogo from "@/public/media/letssai-logo-footer.svg"
 import footerWatermarkLogo from "@/public/media/letssai_logo_footer.png"
 import { getTranslations } from "next-intl/server"
 import { AISummaryLinks } from "@/components/site/AISummaryLinks"
-import { InstagramLogo, YoutubeLogo } from "@phosphor-icons/react/dist/ssr"
+import {
+  FileText,
+  InstagramLogo,
+  YoutubeLogo,
+} from "@phosphor-icons/react/dist/ssr"
 
 export async function Footer() {
   const t = await getTranslations()
   return (
-    <footer className="overflow-hidden border-t border-emerald-950/10 bg-emerald-950 text-white">
+    <footer className="overflow-hidden rounded-t-[2.25rem] bg-emerald-950 text-white sm:rounded-t-[3.25rem] lg:rounded-t-[4.25rem]">
       <div className="mx-auto max-w-7xl px-4 pt-14 pb-20 sm:px-6 sm:pt-16 sm:pb-14 lg:px-8 lg:pt-18 lg:pb-12">
         {/* Top Navigation Grid */}
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -75,6 +79,24 @@ export async function Footer() {
               >
                 {t("nav.why")}
               </Link>
+              <Link
+                className="text-sm text-emerald-50/80 transition-colors hover:text-white"
+                href="/ai-information"
+              >
+                AI Information
+              </Link>
+              <a
+                className="inline-flex items-center gap-1.5 text-sm text-emerald-50/80 transition-colors hover:text-white"
+                href="/llms.txt"
+              >
+                <FileText
+                  size={15}
+                  weight="regular"
+                  aria-hidden="true"
+                  className="shrink-0"
+                />
+                <span>llms.txt</span>
+              </a>
               <Link
                 className="text-sm text-emerald-50/80 transition-colors hover:text-white"
                 href="/contact"
