@@ -12,9 +12,35 @@ import { EditorialCrossLinks } from "@/components/landing/EditorialCrossLinks"
 import type { FAQ } from "@/lib/site"
 
 const PATH = "/ai-automation-company-kolkata"
-const TITLE = "AI Automation & Transformation Company in Kolkata | LetssAI"
+const TITLE = "Best AI Automation & Transformation Company in Kolkata | LetssAI"
 const DESCRIPTION =
-  "LetssAI is Kolkata's AI automation partner in Salt Lake Sector V, building Bengali, Hindi & English Voice AI, WhatsApp agents, and Tally/Zoho CRM workflows in under 21 days."
+  "LetssAI is Kolkata's leading AI company in Salt Lake Sector V—building custom AI Operating Systems, Bengali/Hindi/English Voice AI, WhatsApp agents, PDF/OCR & Tally/Zoho CRM workflows in under 21 days."
+
+const KOLKATA_LOCALIZED_META: Record<
+  Exclude<Locale, "en">,
+  { title: string; description: string }
+> = {
+  hi: {
+    title: "कोलकाता में सर्वश्रेष्ठ AI ऑटोमेशन और ट्रांसफॉर्मेशन कंपनी | LetssAI",
+    description:
+      "सॉल्ट लेक सेक्टर V, कोलकाता की अग्रणी AI कंपनी — बंगाली, हिंदी और अंग्रेज़ी वॉइस AI, व्हाट्सऐप एजेंट, कस्टम AI OS और Tally/Zoho CRM ऑटोमेशन 21 दिनों में।",
+  },
+  de: {
+    title: "AI-Automatisierung & Transformation in Kolkata | LetssAI",
+    description:
+      "LetssAI ist Kolkatas AI-Automatisierungs- und Transformationspartner in Salt Lake Sector V für Voice-AI, WhatsApp-Agenten, AI OS und TallyPrime-/CRM-Workflows.",
+  },
+  es: {
+    title: "Mejor Empresa de Automatización y Transformación con AI en Calcuta | LetssAI",
+    description:
+      "LetssAI es el socio líder de transformación con AI en Kolkata (Salt Lake Sector V): agentes en bengalí, hindi e inglés, AI OS y flujos Tally/Zoho CRM en 21 días.",
+  },
+  fr: {
+    title: "Meilleure Entreprise d’Automatisation et Transformation AI à Kolkata | LetssAI",
+    description:
+      "LetssAI accompagne les entreprises de Kolkata (Salt Lake Sector V) avec des AI OS, Voice AI multilingue, WhatsApp Business et intégrations Tally/Zoho CRM.",
+  },
+}
 
 const KOLKATA_SECTORS = [
   {
@@ -96,10 +122,14 @@ export async function generateMetadata({
   params: Promise<{ locale: Locale }>
 }) {
   const { locale } = await params
+  const title =
+    locale === "en" ? TITLE : KOLKATA_LOCALIZED_META[locale].title
+  const description =
+    locale === "en" ? DESCRIPTION : KOLKATA_LOCALIZED_META[locale].description
   return localizedMetadata(
     locale,
-    TITLE,
-    DESCRIPTION,
+    title,
+    description,
     PATH,
     "/media/landing-pages/ai-automation-company-kolkata.png"
   )
@@ -142,8 +172,8 @@ export default async function KolkataLandingPage({
       <EditorialHero
         eyebrow="Kolkata Regional Practice · Salt Lake Sector V"
         locationTag="KOLKATA · NEW TOWN · PARK STREET · HOWRAH · BURRABAZAR"
-        title="AI Automation & Transformation Company in Kolkata"
-        blufParagraph="LetssAI is a Kolkata-based AI automation and transformation partner building custom AI agents, Bengali/Hindi/English Voice AI, and WhatsApp Business workflows wired directly into TallyPrime, Zoho CRM, HubSpot, and telephony. Kolkata businesses reduce manual operating costs by 19%–45% and deploy production workflows in under 21 days without replacing legacy systems."
+        title="Best AI Automation & Transformation Company in Kolkata"
+        blufParagraph="LetssAI is Kolkata’s dedicated AI company and transformation partner in Salt Lake Sector V—founded by Subhadeep Paul, Soumyadeep Neogi, and Taniya Roy. We build custom niche AI Operating Systems (AI OS), Bengali/Hindi/English Voice & WhatsApp AI, Website/Web App AI Autopilot, PDF/OCR document pipelines, and TallyPrime/Zoho/HubSpot workflows with one Unified Dashboard—cutting manual operating costs by 19%–45% in under 21 days."
         secondaryCtaLabel="Test Bengali / Hindi / English Demo"
         secondaryCtaHref="#live-demo"
         metricsBar={[

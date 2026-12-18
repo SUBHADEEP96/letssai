@@ -14,6 +14,7 @@ import {
   WHO_GROUPS,
 } from "@/lib/ai-information-data"
 import { homeFaqs, industries, services, siteConfig } from "@/lib/site"
+import { REGIONAL_HUB_LIST } from "@/lib/landing-pages/regional-hubs"
 
 const UPDATED_DATE = AI_INFO_LAST_MODIFIED
 
@@ -135,6 +136,9 @@ Location-specific delivery hubs, AXO articles, and ungated 2027 executive resear
 - [AI Automation Company in Kolkata](${base}/ai-automation-company-kolkata): Salt Lake Sector V engineering hub with Bengali, Hindi, and English Voice & WhatsApp agents for clinics, real estate, FMCG distributors, and CA firms.
 - [AI Automation Company in India](${base}/ai-automation-company-india): Pan-India enterprise AI delivery connecting TallyPrime, Zoho CRM, WhatsApp Business API, Razorpay, Shopify India, LeadSquared, HubSpot, and Exotel/Ozonetel with DPDP readiness.
 - [AI Transformation Company in Eastern India](${base}/ai-transformation-eastern-india): Hybrid on-ground and remote AI delivery across West Bengal, Odisha, Assam, Jharkhand, and Bihar.
+${REGIONAL_HUB_LIST.map(
+  (hub) => `- [${hub.h1}](${base}${hub.path}): ${hub.seoDescription}`
+).join("\n")}
 - [The 2027 Business AI Readiness Guide](${base}/ai-readiness-guide-2027): Ungated 5-chapter executive guide covering the 4-Pillar Readiness Rubric, Build vs. Custom-Wire framework, 90-day rollout roadmap, and 2027 budget benchmarks.
 - [How Businesses Reduce Operating Costs with AI in 2027](${base}/reduce-business-operating-costs-ai-2027): CFO and COO playbook showing how businesses cut manual workload 19%–45% without disrupting legacy ERP systems.
 
