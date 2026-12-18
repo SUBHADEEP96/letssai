@@ -11,6 +11,7 @@ import { industryPage } from "./documents/industryPage"
 import { siteSettings } from "./documents/siteSettings"
 import { contactSubmission } from "./documents/contactSubmission"
 import { faqItem } from "./documents/faqItem"
+import { blogPost } from "./documents/blogPost"
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
     seoFields,
@@ -25,5 +26,6 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     siteSettings,
     contactSubmission,
     faqItem,
+    blogPost,
   ],
 }

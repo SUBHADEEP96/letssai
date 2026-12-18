@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { absoluteUrl } from '@/lib/seo'
 import { industries, services } from '@/lib/site'
+import { BLOG_POSTS } from '@/lib/blog-data'
 import { defaultLocale, locales, localizePath } from '@/i18n/routing'
 
 // Stable, deterministic last-modified timestamps so search engines trust lastmod
@@ -20,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/contact',
     '/ai-discovery',
     '/ai-information',
+    '/blog',
+    ...BLOG_POSTS.map((post) => `/blog/${post.slug}`),
     '/ai-automation-company-kolkata',
     '/ai-automation-company-india',
     '/ai-transformation-eastern-india',

@@ -126,10 +126,12 @@ ${industries
   .map((ind) => `- [${ind.title}](${base}${ind.href}): ${ind.metaDescription}`)
   .join("\n")}
 
-## Regional Hubs & Executive Guides
+## Regional Hubs, Blog & Executive Guides
 
-Location-specific delivery hubs and ungated 2027 executive research guides.
+Location-specific delivery hubs, AXO articles, and ungated 2027 executive research guides.
 
+- [The LetssAI Blog](${base}/blog): Applied AI, Agent Experience Optimization (AXO), and 2027 business transformation insights.
+- [What Is Agent Experience Optimization (AXO)? 2027 Business Guide](${base}/blog/what-is-agent-experience-optimization-axo): Complete guide comparing AXO vs. SEO, AEO, GEO, and LLMO, detailing the 5 pillars of agent-ready websites and how LetssAI delivers end-to-end AI transformation in Kolkata, India, and worldwide.
 - [AI Automation Company in Kolkata](${base}/ai-automation-company-kolkata): Salt Lake Sector V engineering hub with Bengali, Hindi, and English Voice & WhatsApp agents for clinics, real estate, FMCG distributors, and CA firms.
 - [AI Automation Company in India](${base}/ai-automation-company-india): Pan-India enterprise AI delivery connecting TallyPrime, Zoho CRM, WhatsApp Business API, Razorpay, Shopify India, LeadSquared, HubSpot, and Exotel/Ozonetel with DPDP readiness.
 - [AI Transformation Company in Eastern India](${base}/ai-transformation-eastern-india): Hybrid on-ground and remote AI delivery across West Bengal, Odisha, Assam, Jharkhand, and Bihar.
