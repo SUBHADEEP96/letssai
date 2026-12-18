@@ -10,6 +10,7 @@ export const structure: StructureResolver = (S) =>
         ),
       S.documentTypeListItem("servicePage").title("Service Pages"),
       S.documentTypeListItem("industryPage").title("Industry Pages"),
+      S.documentTypeListItem("blogPost").title("Blog Posts"),
       S.documentTypeListItem("contactSubmission").title("Contact Submissions"),
       S.documentTypeListItem("faqItem").title("FAQ Items"),
     ])

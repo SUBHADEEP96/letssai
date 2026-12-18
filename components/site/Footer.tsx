@@ -105,6 +105,12 @@ export async function Footer() {
               </Link>
               <Link
                 className="text-sm text-emerald-50/80 transition-colors hover:text-white"
+                href="/blog"
+              >
+                Blog
+              </Link>
+              <Link
+                className="text-sm text-emerald-50/80 transition-colors hover:text-white"
                 href="/privacy-policy"
               >
                 {t("footer.privacyPolicy")}
