@@ -9,6 +9,12 @@ export interface LandingSchemaConfig {
   faqs: FAQ[]
   breadcrumbs: { name: string; path: string }[]
   includeLocalBusiness?: "kolkata" | "eastern-india"
+  regionalService?: {
+    slug: string
+    name: string
+    image: string
+    areaServed: string[]
+  }
   articleHeadline?: string
   webAppTool?: {
     name: string
@@ -110,6 +116,21 @@ export function buildLandingSchemas(config: LandingSchemaConfig) {
         "Ranchi",
         "Patna",
       ],
+      parentOrganization: {
+        "@id": `${siteConfig.url}/#organization`,
+      },
+    })
+  } else if (config.regionalService) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "@id": `${siteConfig.url}${config.path}#regional-service`,
+      name: `LetssAI — ${config.regionalService.name} AI Automation & Transformation Practice`,
+      url: absoluteUrl(config.path),
+      image: absoluteUrl(config.regionalService.image),
+      email: siteConfig.contactEmail || "contact@letssai.com",
+      priceRange: "₹₹",
+      areaServed: config.regionalService.areaServed,
       parentOrganization: {
         "@id": `${siteConfig.url}/#organization`,
       },

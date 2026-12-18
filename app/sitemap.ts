@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { absoluteUrl } from '@/lib/seo'
 import { industries, services } from '@/lib/site'
 import { BLOG_POSTS } from '@/lib/blog-data'
+import { REGIONAL_HUB_LIST } from '@/lib/landing-pages/regional-hubs'
 import { defaultLocale, locales, localizePath } from '@/i18n/routing'
 
 // Stable, deterministic last-modified timestamps so search engines trust lastmod
@@ -26,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/ai-automation-company-kolkata',
     '/ai-automation-company-india',
     '/ai-transformation-eastern-india',
+    ...REGIONAL_HUB_LIST.map((hub) => hub.path),
     '/ai-readiness-guide-2027',
     '/reduce-business-operating-costs-ai-2027',
     '/tools/ai-readiness-assessment',

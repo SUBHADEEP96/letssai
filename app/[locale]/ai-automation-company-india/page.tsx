@@ -8,8 +8,10 @@ import { CostSavingsCalculator } from "@/components/landing/CostSavingsCalculato
 import { ComparisonTable } from "@/components/landing/ComparisonTable"
 import { FaqAccordion } from "@/components/landing/FaqAccordion"
 import { JsonLdSchema } from "@/components/landing/JsonLdSchema"
+import { Link } from "@/i18n/navigation"
 import { EditorialCrossLinks } from "@/components/landing/EditorialCrossLinks"
-import { ShieldCheck, LockKey, Database } from "@phosphor-icons/react/dist/ssr"
+import { ALL_INDIA_REGIONAL_DIRECTORY } from "@/lib/landing-pages/regional-hubs"
+import { ArrowRight, ShieldCheck, LockKey, Database } from "@phosphor-icons/react/dist/ssr"
 import type { FAQ } from "@/lib/site"
 
 const PATH = "/ai-automation-company-india"
@@ -327,6 +329,56 @@ export default async function IndiaLandingPage({
         heading="People Also Ask About Enterprise AI Automation in India"
         faqs={INDIA_FAQS}
       />
+
+      {/* 6. Pan-India City & State AI Hubs Directory */}
+      <section
+        aria-labelledby="india-regional-hubs-heading"
+        className="border-t border-[#E5E2DC] bg-[#FAF9F6] py-16 sm:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="font-mono-tabular text-xs font-semibold tracking-[0.14em] text-[#B45309] uppercase">
+              Dedicated Regional AI Practices
+            </p>
+            <h2
+              id="india-regional-hubs-heading"
+              className="font-editorial mt-2 text-3xl leading-tight text-[#141413] sm:text-4xl"
+            >
+              Explore LetssAI City &amp; State AI Automation Hubs Across India
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-[#57534E]">
+              Dedicated regional landing pages tailored to local business corridors,
+              native languages, TallyPrime/CRM stacks, and industry workflows.
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {ALL_INDIA_REGIONAL_DIRECTORY.map((hub) => (
+              <Link
+                key={hub.path}
+                href={hub.path}
+                className="group flex flex-col justify-between rounded-xl border border-[#E5E2DC] bg-white p-5 transition-colors hover:border-[#0F5132]"
+              >
+                <div>
+                  <span className="font-mono-tabular text-[10px] font-semibold tracking-[0.12em] text-[#78716C] uppercase">
+                    {hub.region}
+                  </span>
+                  <h3 className="mt-1.5 text-base font-semibold text-[#141413] group-hover:text-[#0F5132]">
+                    AI Automation &amp; Transformation in {hub.name}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#57534E]">
+                    {hub.focus}
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0F5132]">
+                  Explore {hub.name} hub
+                  <ArrowRight size={12} aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <EditorialCrossLinks currentPath={PATH} />
     </article>

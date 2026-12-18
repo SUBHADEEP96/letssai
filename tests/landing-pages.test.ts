@@ -10,6 +10,11 @@ import {
   formatINR,
 } from "../lib/landing-pages/calculators"
 import { buildLandingSchemas } from "../lib/landing-pages/schemas"
+import {
+  REGIONAL_HUB_LIST,
+  getRegionalHubMetadata,
+} from "../lib/landing-pages/regional-hubs"
+import { locales } from "../i18n/routing"
 
 test("CostSavingsCalculator default scenario matches exact specification (₹95,000/mo, ₹11,40,000/yr, 19.0%)", () => {
   const result = calculateCostSavings(DEFAULT_COST_SAVINGS_INPUT)
@@ -99,5 +104,73 @@ test("All 5 editorial photographs and 7 landing/tool routes exist", () => {
   ]
   for (const page of expectedPages) {
     assert.ok(fs.existsSync(path.join(process.cwd(), page)), `Missing page: ${page}`)
+  }
+})
+
+test("All 14 India regional landing pages exist with unique metadata, English-first WhatsApp demos, FAQs, and JSON-LD schemas", () => {
+  assert.equal(REGIONAL_HUB_LIST.length, 14)
+
+  const seenPaths = new Set<string>()
+  for (const hub of REGIONAL_HUB_LIST) {
+    assert.ok(!seenPaths.has(hub.path), `Duplicate regional path: ${hub.path}`)
+    seenPaths.add(hub.path)
+
+    const routeFile = path.join(
+      process.cwd(),
+      "app",
+      "[locale]",
+      hub.path.replace(/^\//, ""),
+      "page.tsx"
+    )
+    assert.ok(fs.existsSync(routeFile), `Missing route file for ${hub.slug}: ${routeFile}`)
+
+    assert.equal(hub.sectors.length, 4, `${hub.slug} must have 4 local sector cards`)
+    assert.ok(hub.faqs.length >= 5, `${hub.slug} must have at least 5 local FAQs`)
+
+    // Every demo scenario defaults to English first
+    for (const scenario of hub.demoScenarios) {
+      assert.equal(
+        scenario.languages[0]?.code,
+        "en",
+        `${hub.slug} demo "${scenario.tabLabel}" must default to English first`
+      )
+      assert.ok(scenario.languages.length >= 2, `${hub.slug} must include a local language toggle`)
+    }
+
+    // Distinct localized metadata across all 5 locales
+    const enMeta = getRegionalHubMetadata(hub, "en")
+    for (const locale of locales) {
+      const meta = getRegionalHubMetadata(hub, locale)
+      assert.ok(String(meta.title).length > 15)
+      assert.ok(String(meta.description).length > 40)
+      if (locale !== "en") {
+        assert.notEqual(meta.title, enMeta.title, `${hub.slug} ${locale} title must be localized`)
+      }
+    }
+
+    // Emits Organization, Service, ProfessionalService, FAQPage, BreadcrumbList
+    const schemas = buildLandingSchemas({
+      path: hub.path,
+      serviceName: hub.h1,
+      serviceDescription: hub.seoDescription,
+      areaServed: hub.areaServed,
+      faqs: hub.faqs,
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: hub.h1, path: hub.path },
+      ],
+      regionalService: {
+        slug: hub.slug,
+        name: hub.name,
+        image: hub.photo.src,
+        areaServed: hub.areaServed,
+      },
+    })
+    const types = schemas.map((s) => s["@type"])
+    assert.ok(types.includes("Organization"))
+    assert.ok(types.includes("Service"))
+    assert.ok(types.includes("ProfessionalService"))
+    assert.ok(types.includes("FAQPage"))
+    assert.ok(types.includes("BreadcrumbList"))
   }
 })
