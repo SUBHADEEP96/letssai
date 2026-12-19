@@ -1,5 +1,11 @@
 import Image from "next/image"
-import { CheckCircle, Sparkle } from "@phosphor-icons/react/dist/ssr"
+import {
+  CheckCircle,
+  GitBranch,
+  ShieldCheck,
+  Sparkle,
+  UsersThree,
+} from "@phosphor-icons/react/dist/ssr"
 import type { Service } from "@/lib/site"
 import { CTASection } from "@/components/site/CTASection"
 import { FAQSection } from "@/components/site/FAQSection"
@@ -30,14 +36,96 @@ function IntegrationBody({ locale = "en" }: { locale?: Locale }) {
           />
         </div>
       </div>
-      <section className="mx-auto max-w-7xl rounded-[2rem] bg-[#090a0b] px-6 py-24 sm:px-10 md:py-36 lg:py-44">
-        <div className="mx-auto max-w-3xl space-y-7 text-center text-xl leading-relaxed font-medium sm:text-2xl md:text-3xl">
-          <p className="bg-gradient-to-r from-violet-300 via-fuchsia-300 to-orange-200 bg-clip-text text-transparent">
+      <section className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-emerald-900/12 bg-gradient-to-br from-[#eefdf6] via-white to-[#f3fbf7] px-6 py-16 shadow-[0_24px_60px_-28px_rgba(5,46,22,0.12)] sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-45"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(15, 81, 50, 0.14) 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+            maskImage:
+              "radial-gradient(ellipse 75% 75% at 50% 40%, #000 40%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 75% 75% at 50% 40%, #000 40%, transparent 100%)",
+          }}
+        />
+        <div className="relative mx-auto max-w-4xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-900/12 bg-white px-3.5 py-1.5 shadow-2xs">
+            <Image
+              src="/media/letssai_green_icon.png"
+              alt="LetssAI mark"
+              width={18}
+              height={18}
+              className="size-4.5 object-contain"
+            />
+            <span className="font-mono-tabular text-[11px] font-semibold tracking-[0.14em] text-[#0F5132] uppercase">
+              Connected By Design · Zero Stack Disruption
+            </span>
+          </div>
+
+          <p className="font-editorial mt-7 text-2xl leading-[1.3] font-normal tracking-[-0.015em] text-[#052E16] sm:text-3xl lg:text-[2.35rem]">
             {content.quote1}
           </p>
-          <p className="bg-gradient-to-r from-indigo-300 via-pink-300 to-rose-200 bg-clip-text text-transparent">
+
+          <div
+            aria-hidden="true"
+            className="mx-auto my-6 h-px w-16 bg-emerald-900/20"
+          />
+
+          <p className="mx-auto max-w-2xl text-base leading-relaxed text-[#475569] sm:text-lg sm:leading-8">
             {content.quote2}
           </p>
+
+          <div className="mt-10 grid grid-cols-1 gap-3.5 border-t border-emerald-900/10 pt-8 text-left sm:grid-cols-3">
+            <div className="rounded-xl border border-emerald-900/10 bg-white/90 p-4 shadow-2xs">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#052E16]">
+                <ShieldCheck
+                  size={16}
+                  weight="fill"
+                  className="shrink-0 text-[#016630]"
+                  aria-hidden="true"
+                />
+                <span>Approved Data &amp; RBAC</span>
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#525252]">
+                Scoped API &amp; MCP permissions across CRMs, ERPs, Drive, and
+                SharePoint.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-emerald-900/10 bg-white/90 p-4 shadow-2xs">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#052E16]">
+                <GitBranch
+                  size={16}
+                  weight="fill"
+                  className="shrink-0 text-[#016630]"
+                  aria-hidden="true"
+                />
+                <span>Omnichannel Actions</span>
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#525252]">
+                Unified live workflows across web apps, WhatsApp, email, and
+                SIP voice.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-emerald-900/10 bg-white/90 p-4 shadow-2xs">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#052E16]">
+                <UsersThree
+                  size={16}
+                  weight="fill"
+                  className="shrink-0 text-[#016630]"
+                  aria-hidden="true"
+                />
+                <span>Defined Human Review</span>
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#525252]">
+                Clear escalation points and full validation visibility in one
+                dashboard.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
       <section className="mx-auto mt-20 max-w-6xl md:mt-28">

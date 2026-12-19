@@ -502,33 +502,40 @@ export default async function BlogPostPage({
                   </section>
                 ))}
 
-                {/* Frequently Asked Questions Accordion */}
+                {/* Frequently Asked Questions Accordion (Matches /ai-information FAQ UI) */}
                 <section id="axo-faq" className="scroll-mt-24 pt-2">
-                  <p className="font-mono-tabular text-xs font-semibold tracking-[0.14em] text-[#016630] uppercase">
+                  <p className="font-mono-tabular text-[11px] font-semibold tracking-[0.12em] text-[#0F5132] uppercase">
                     People Also Ask
                   </p>
-                  <h2 className="mt-2 font-editorial text-2xl leading-[1.2] font-normal text-[#141413] sm:text-3xl">
+                  <h2 className="mt-2.5 font-editorial text-3xl leading-[1.14] font-normal tracking-[-0.02em] text-[#052E16] sm:text-[2.25rem]">
                     Frequently Asked Questions About Agent Experience
                     Optimization (AXO)
                   </h2>
 
-                  <div className="mt-6 divide-y divide-[#e5e2dc] overflow-hidden rounded-xl border border-[#e5e2dc] bg-white">
+                  <div className="mt-6 divide-y divide-[#E2E6E2] border-y border-[#E2E6E2]">
                     {post.faqs.map((faq, index) => (
                       <details
                         key={faq.question}
                         open={index === 0}
-                        className="group p-5 open:bg-[#fcfcfa]"
+                        className="group py-5"
                       >
-                        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15.5px] font-semibold text-[#141413] marker:content-none">
+                        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-[#052E16] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F5132] [&::-webkit-details-marker]:hidden">
                           <span>{faq.question}</span>
-                          <span
+                          <svg
+                            viewBox="0 0 20 20"
+                            className="size-5 shrink-0 text-[#0F5132] transition-transform duration-200 group-open:rotate-45"
+                            fill="none"
                             aria-hidden="true"
-                            className="flex size-6 shrink-0 items-center justify-center rounded-full border border-[#e5e2dc] text-sm font-medium text-[#016630] transition group-open:rotate-45 group-open:bg-[#016630] group-open:text-white"
                           >
-                            +
-                          </span>
+                            <path
+                              d="M10 4v12M4 10h12"
+                              stroke="currentColor"
+                              strokeWidth="1.6"
+                              strokeLinecap="round"
+                            />
+                          </svg>
                         </summary>
-                        <p className="mt-3 pr-8 text-sm leading-relaxed text-[#57534e]">
+                        <p className="mt-3 pr-8 text-sm leading-7 text-[#404040] sm:text-[0.9375rem]">
                           {faq.answer}
                         </p>
                       </details>
